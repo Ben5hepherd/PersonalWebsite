@@ -22,6 +22,23 @@ namespace PersonalWebsiteBFF.Infrastructure.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("PersonalWebsiteBFF.Domain.Entities.Album", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Album");
+                });
+
             modelBuilder.Entity("PersonalWebsiteBFF.Domain.Entities.Photo", b =>
                 {
                     b.Property<int>("Id")
@@ -29,6 +46,9 @@ namespace PersonalWebsiteBFF.Infrastructure.Migrations
                         .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("AlbumId")
+                        .HasColumnType("integer");
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -46,6 +66,8 @@ namespace PersonalWebsiteBFF.Infrastructure.Migrations
                         .HasColumnType("text");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AlbumId");
 
                     b.ToTable("Photos");
                 });
@@ -114,6 +136,15 @@ namespace PersonalWebsiteBFF.Infrastructure.Migrations
                     b.ToTable("UserRoles");
                 });
 
+            modelBuilder.Entity("PersonalWebsiteBFF.Domain.Entities.Photo", b =>
+                {
+                    b.HasOne("PersonalWebsiteBFF.Domain.Entities.Album", "Album")
+                        .WithMany("Photos")
+                        .HasForeignKey("AlbumId");
+
+                    b.Navigation("Album");
+                });
+
             modelBuilder.Entity("PersonalWebsiteBFF.Domain.Entities.UserRole", b =>
                 {
                     b.HasOne("PersonalWebsiteBFF.Domain.Entities.Role", "Role")
@@ -131,6 +162,11 @@ namespace PersonalWebsiteBFF.Infrastructure.Migrations
                     b.Navigation("Role");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("PersonalWebsiteBFF.Domain.Entities.Album", b =>
+                {
+                    b.Navigation("Photos");
                 });
 #pragma warning restore 612, 618
         }

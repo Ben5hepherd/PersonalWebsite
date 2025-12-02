@@ -7,5 +7,6 @@
         public required string Title { get; set; }
         public required string Description { get; set; }
         public required int Ordinal { get; set; }
+        public Album? Album { get; set; }
     }
 }
