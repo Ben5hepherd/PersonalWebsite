@@ -1,7 +1,7 @@
 @if(photos.length === 0) {
 <p>No photos available currently.</p>
-} @else { @if(isMobile) {
-<div *ngFor="let photo of photos" class="border rounded shadow-sm p-2">
+} @else { @if(isMobile) { @for(photo of photos; track photo.id) {
+<div class="border rounded shadow-sm p-2">
   <div class="text-center">
     <h3>{{ photo.title }}</h3>
   </div>
@@ -10,9 +10,10 @@
     <p>{{ photo.description }}</p>
   </div>
 </div>
-} @else {
+} } @else {
 <mat-grid-list cols="3" rowHeight="1:1">
-  <mat-grid-tile *ngFor="let photo of photos">
+  @for(photo of photos; track photo.id) {
+  <mat-grid-tile>
     <mat-card appearance="outlined" class="m-2 text-center">
       <mat-card-header class="p-2 justify-content-center">
         {{ photo.title }}
@@ -29,5 +30,6 @@
       </mat-card-content>
     </mat-card>
   </mat-grid-tile>
+  }
 </mat-grid-list>
 } }

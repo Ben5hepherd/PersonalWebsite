@@ -1,0 +1,65 @@
+[
+  {
+    "projectName": "This Website",
+    "imageSrc": "website.png",
+    "imageAlt": "Website",
+    "description": "I am writing this website using the latest version of Angular, along with Angular Material components and Bootstrap. This is an on-going side-project and is a work in progress.",
+    "gitHubLink": "https://github.com/Ben5hepherd/PersonalWebsite"
+  },
+  {
+    "projectName": "Task Tracker with Angular",
+    "imageSrc": "task-tracker.png",
+    "imageAlt": "Task Tracker",
+    "description": "Showcases a variety of modern Angular features and best practices. It implements a simple Task Tracker, allowing users to view, filter, and interact with a list of tasks.",
+    "gitHubLink": "https://github.com/Ben5hepherd/TaskTracker"
+  },
+  {
+    "projectName": "SignalR",
+    "imageSrc": "signalr.png",
+    "imageAlt": "SignalR",
+    "description": "Demonstrates how SignalR can be used to provide real-time updates to connected clients.",
+    "gitHubLink": "https://github.com/Ben5hepherd/SignalRDemo"
+  },
+  {
+    "projectName": "Redis Caching",
+    "imageSrc": "redis.png",
+    "imageAlt": "Redis",
+    "description": "Demonstrates how values can be put into and retrieved from a local Redis cache.",
+    "gitHubLink": "https://github.com/Ben5hepherd/RedisCachingDemo"
+  },
+  {
+    "projectName": "Messaging",
+    "imageSrc": "messaging.png",
+    "imageAlt": "Messaging",
+    "description": "Showcases a simple messaging system using MassTransit and RabbitMQ, demonstrating how to send and receive messages between different components.",
+    "gitHubLink": "https://github.com/Ben5hepherd/MessagingDemo"
+  },
+  {
+    "projectName": "Further Messaging",
+    "imageSrc": "further-messaging.png",
+    "imageAlt": "Further Messaging",
+    "description": "Builds upon the previous messaging demo, showcasing additional features and capabilities of MassTransit and RabbitMQ.",
+    "gitHubLink": "https://github.com/Ben5hepherd/FurtherMessagingDemo"
+  },
+  {
+    "projectName": "Questionnaire Web App",
+    "imageSrc": "questionnaire.jpg",
+    "imageAlt": "Questionnaire",
+    "description": "The purpose of this web app is to give users the ability to build and complete questionnaires, it includes account creation and login functionality. I used C#, EF Core with SQL Server data storage, Angular with TypeScript and SCSS. I have some unit tests on both thefront-end and back-end using Jasmine and XUnit respectively.",
+    "gitHubLink": "https://github.com/Ben5hepherd/Questionnaire"
+  },
+  {
+    "projectName": "Mandelbrot with Angular",
+    "imageSrc": "mandelbrot1.jpg",
+    "imageAlt": "Mandelbrot Angular",
+    "description": "After watching a YouTube video about the Mandelbrot set, I decided to write a program to recreate the interesting graphs that result from the set. It was also an opportunity to learn a bit about the MathJS and ChartJS npm packages.",
+    "gitHubLink": "https://github.com/Ben5hepherd/Mandelbrot-Set"
+  },
+  {
+    "projectName": "Mandelbrot with Python",
+    "imageSrc": "mandelbrot2.jpg",
+    "imageAlt": "Mandelbrot Python",
+    "description": "After using familiar technology to create my first Mandelbrot set app, I set about trying to recreate it in a language I haven't used before - Python",
+    "gitHubLink": "https://github.com/Ben5hepherd/Mandelbrot-Set-Python"
+  }
+]
