@@ -19,4 +19,8 @@
     <ProjectReference Include="..\PersonalWebsiteBFF.Domain\PersonalWebsiteBFF.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Migrations\" />
+  </ItemGroup>
+
 </Project>

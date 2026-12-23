@@ -12,18 +12,68 @@ using PersonalWebsiteBFF.Infrastructure.Data;
 namespace PersonalWebsiteBFF.Infrastructure.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20250217200633_Add_Roles")]
-    partial class Add_Roles
+    [Migration("20260625211109_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.1")
+                .HasAnnotation("ProductVersion", "9.0.3")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
+
+            modelBuilder.Entity("PersonalWebsiteBFF.Domain.Entities.Album", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Album");
+                });
+
+            modelBuilder.Entity("PersonalWebsiteBFF.Domain.Entities.Photo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("AlbumId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Ordinal")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AlbumId");
+
+                    b.ToTable("Photos");
+                });
 
             modelBuilder.Entity("PersonalWebsiteBFF.Domain.Entities.Role", b =>
                 {
@@ -46,7 +96,7 @@ namespace PersonalWebsiteBFF.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            Name = "User"
+                            Name = "Member"
                         },
                         new
                         {
@@ -89,6 +139,15 @@ namespace PersonalWebsiteBFF.Infrastructure.Migrations
                     b.ToTable("UserRoles");
                 });
 
+            modelBuilder.Entity("PersonalWebsiteBFF.Domain.Entities.Photo", b =>
+                {
+                    b.HasOne("PersonalWebsiteBFF.Domain.Entities.Album", "Album")
+                        .WithMany("Photos")
+                        .HasForeignKey("AlbumId");
+
+                    b.Navigation("Album");
+                });
+
             modelBuilder.Entity("PersonalWebsiteBFF.Domain.Entities.UserRole", b =>
                 {
                     b.HasOne("PersonalWebsiteBFF.Domain.Entities.Role", "Role")
@@ -106,6 +165,11 @@ namespace PersonalWebsiteBFF.Infrastructure.Migrations
                     b.Navigation("Role");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("PersonalWebsiteBFF.Domain.Entities.Album", b =>
+                {
+                    b.Navigation("Photos");
                 });
 #pragma warning restore 612, 618
         }

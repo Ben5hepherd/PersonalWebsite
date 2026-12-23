@@ -7,6 +7,13 @@
     "gitHubLink": "https://github.com/Ben5hepherd/PersonalWebsite"
   },
   {
+    "projectName": "Train Stations Step-Free Access App",
+    "imageSrc": "train-stations.png",
+    "imageAlt": "Train Stations",
+    "description": "An app to display step-free platform access information about UK train stations.",
+    "gitHubLink": "https://github.com/Ben5hepherd/TrainStationsApp"
+  },
+  {
     "projectName": "Task Tracker with Angular",
     "imageSrc": "task-tracker.png",
     "imageAlt": "Task Tracker",
